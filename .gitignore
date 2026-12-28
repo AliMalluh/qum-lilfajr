@@ -1,0 +1,16 @@
+.DS_Store
+
+# Xcode
+ios/**/xcuserdata/
+ios/**/DerivedData/
+ios/**/*.xcuserstate
+ios/build/
+
+# Android
+android/**/.gradle/
+android/**/build/
+android/local.properties
+android/**/*.iml
+android/.idea/
+android/**/*.jks
+android/**/*.keystore
