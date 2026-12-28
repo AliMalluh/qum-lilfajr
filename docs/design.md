@@ -5,6 +5,10 @@
 - لوحة الشاشات: https://claude.ai/artifact/QwAhKTCmwnGWxZpJHUTXvh
 - نظام التصميم: https://claude.ai/artifact/SfFnptHK43eHeavgQ9vT9h
 
+## ملفات الشاشات
+
+مصدر كل شاشة موجود في [design/screens](design/screens)، ومعه ملف يشرح طريقة قراءته.
+
 ## الاتجاه
 
 هادئ، حازم، فجري. ثيم داكن واحد، ولون مميز واحد بلون السماء قبل الفجر. شاشة الرنين تنقلب إلى اللون الفاتح كاملاً.

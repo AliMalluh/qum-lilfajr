@@ -11,7 +11,7 @@
 | الجزء | الحالة |
 |---|---|
 | القرارات | مكتوبة في [docs/decisions.md](docs/decisions.md) |
-| التصميم | 19 شاشة قابلة للتجربة، الروابط في [docs/design.md](docs/design.md) |
+| التصميم | 19 شاشة، مصادرها في [docs/design/screens](docs/design/screens) والروابط في [docs/design.md](docs/design.md) |
 | آيفون (`ios/`) | لم يبدأ. هو الأول |
 | أندرويد (`android/`) | لم يبدأ. بعد نجاح الآيفون |
 

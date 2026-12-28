@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>موعد الرنين</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,input{font:inherit;color:inherit;border:0;cursor:pointer}
+a{color:#AAB6FF;text-decoration:none}a:hover{color:#C9D1FF}
+</style>
+</helmet>
+<div dir="rtl" style="position: relative; overflow: hidden; width: 390px; height: 844px; box-sizing: border-box; padding: 62px 20px 30px; background: #0B0D12; color: #F4F5F7; font-family: Alexandria, system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 10px; height: 44px"><a href="Main.dc.html" aria-label="رجوع" style="width: 44px; height: 44px; border-radius: 22px; background: #14171F; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#F4F5F7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></a><h1 style="margin: 0; font-size: 20px; font-weight: 700">موعد الرنين</h1></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 22px; border-radius: 28px; background: #14171F">
+<div style="font-size: 15px; color: #9AA1B2">يرن الساعة</div>
+<div style="font-size: 76px; line-height: 88px; font-weight: 600; letter-spacing: -2px; direction: ltr">{{ time }}</div>
+<div style="font-size: 14px; color: #AAB6FF">{{ desc }}</div>
+</div>
+<div role="group" aria-label="متى يرن" style="display: flex; padding: 4px; border-radius: 26px; background: #14171F"><sc-for list="{{ modes }}" as="item" hint-placeholder-count="3"><button onClick="{{ item.pick }}" aria-pressed="{{ item.on }}" style="flex: 1; height: 44px; border-radius: 22px; font-size: 15px; font-weight: 600; background: {{ item.bg }}; color: {{ item.fg }}">{{ item.t }}</button></sc-for></div>
+<sc-if value="{{ showMins }}" hint-placeholder-val="{{ true }}"><div style="padding: 14px 18px; border-radius: 24px; background: #14171F"><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><button onClick="{{ plus }}" aria-label="زيادة الدقائق" style="width: 48px; height: 48px; border-radius: 24px; background: #272C38; font-size: 24px; line-height: 1">+</button><div style="font-size: 18px; font-weight: 600">{{ minsText }}</div><button onClick="{{ minus }}" aria-label="إنقاص الدقائق" style="width: 48px; height: 48px; border-radius: 24px; background: #272C38; font-size: 24px; line-height: 1">−</button></div></div></sc-if>
+<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px"><div style="font-size: 16px; font-weight: 600">الأيام</div><div style="display: flex; gap: 6px"><sc-for list="{{ days }}" as="item" hint-placeholder-count="7"><button onClick="{{ item.pick }}" aria-pressed="{{ item.on }}" aria-label="{{ item.name }}" style="flex: 1; height: 46px; border-radius: 23px; font-size: 15px; font-weight: 600; background: {{ item.bg }}; color: {{ item.fg }}">{{ item.t }}</button></sc-for></div><div style="font-size: 13px; color: {{ daysColor }}">{{ daysText }}</div></div>
+<div style="margin-top: auto"><a href="Main.dc.html" style="height: 58px; border-radius: 29px; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; background: #AAB6FF; color: #0B0D12">تم</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { mode: 0, mins: 10, days: [true, true, true, true, true, true, false] };
+renderVals() {
+const s = this.state, set = (o) => this.setState(o);
+const off = s.mode === 0 ? -s.mins : s.mode === 2 ? s.mins : 0, t = 304 + off;
+const by = s.mins === 5 ? 'بخمس دقائق' : s.mins === 10 ? 'بعشر دقائق' : 'بـ ' + s.mins + ' دقيقة';
+const n = s.days.filter(Boolean).length;
+const sel = (on) => ({ on: String(on), bg: on ? '#AAB6FF' : 'transparent', fg: on ? '#0B0D12' : '#9AA1B2' });
+return {
+time: Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'),
+desc: s.mode === 1 ? 'مع أذان الفجر (5:04)' : (s.mode === 0 ? 'قبل' : 'بعد') + ' أذان الفجر (5:04) ' + by,
+modes: ['قبل الأذان', 'مع الأذان', 'بعد الأذان'].map((x, i) => ({ t: x, pick: () => set({ mode: i }), ...sel(s.mode === i) })),
+showMins: s.mode !== 1, minsText: s.mins + (s.mins <= 10 ? ' دقائق' : ' دقيقة'),
+plus: () => set({ mins: Math.min(60, s.mins + 5) }), minus: () => set({ mins: Math.max(5, s.mins - 5) }),
+days: ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'].map((name, i) => ({ name, t: 'سحنثرخج'[i], pick: () => set({ days: s.days.map((v, j) => (j === i ? !v : v)) }), on: String(s.days[i]), bg: s.days[i] ? '#AAB6FF' : '#14171F', fg: s.days[i] ? '#0B0D12' : '#9AA1B2' })),
+daysText: n === 7 ? 'كل يوم' : n === 0 ? 'اختر يوماً واحداً على الأقل، وإلا لن يرن المنبه' : n === 1 ? 'يوم واحد في الأسبوع' : n === 2 ? 'يومان في الأسبوع' : n + ' أيام في الأسبوع',
+daysColor: n === 0 ? '#FFD58A' : '#9AA1B2'
+};
+}
+}
+</script>
+</body>
+</html>

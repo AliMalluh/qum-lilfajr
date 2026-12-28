@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الإعدادات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,input{font:inherit;color:inherit;border:0;cursor:pointer}
+a{color:#AAB6FF;text-decoration:none}a:hover{color:#C9D1FF}
+</style>
+</helmet>
+<div dir="rtl" style="position: relative; overflow: hidden; width: 390px; height: 844px; box-sizing: border-box; padding: 62px 20px 30px; background: #0B0D12; color: #F4F5F7; font-family: Alexandria, system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 10px; height: 44px"><a href="Main.dc.html" aria-label="رجوع" style="width: 44px; height: 44px; border-radius: 22px; background: #14171F; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#F4F5F7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></a><h1 style="margin: 0; font-size: 20px; font-weight: 700">الإعدادات</h1></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="font-size: 14px; font-weight: 600; color: #9AA1B2">اللغة</div><div role="group" aria-label="اللغة" style="display: flex; padding: 4px; border-radius: 26px; background: #14171F"><span aria-current="true" style="flex: 1; height: 44px; border-radius: 22px; background: #AAB6FF; color: #0B0D12; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center">العربية</span><a href="MainEn.dc.html" lang="en" style="flex: 1; height: 44px; border-radius: 22px; color: #9AA1B2; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center">English</a></div></div>
+<div style="padding: 2px 18px; border-radius: 24px; background: #14171F; display: flex; flex-direction: column"><a href="Cities.dc.html" style="min-height: 58px; display: flex; align-items: center; justify-content: space-between; color: #F4F5F7; font-size: 16px; border-bottom: 1px solid #272C38"><span style="font-weight: 500">المدينة</span><span style="display: flex; align-items: center; gap: 8px; color: #9AA1B2">القدس<svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#5B6274" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1 1 7l6 6"/></svg></span></a><a href="Method.dc.html" style="min-height: 58px; display: flex; align-items: center; justify-content: space-between; color: #F4F5F7; font-size: 16px; border-bottom: 1px solid #272C38"><span style="font-weight: 500">طريقة الحساب</span><span style="display: flex; align-items: center; gap: 8px; color: #9AA1B2">تلقائي<svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#5B6274" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1 1 7l6 6"/></svg></span></a><a href="Time.dc.html" style="min-height: 58px; display: flex; align-items: center; justify-content: space-between; color: #F4F5F7; font-size: 16px; border-bottom: 1px solid #272C38"><span style="font-weight: 500">موعد الرنين والأيام</span><span style="display: flex; align-items: center; gap: 8px; color: #9AA1B2">مع الأذان<svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#5B6274" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1 1 7l6 6"/></svg></span></a><a href="Codes.dc.html" style="min-height: 58px; display: flex; align-items: center; justify-content: space-between; color: #F4F5F7; font-size: 16px; "><span style="font-weight: 500">أكواد الإيقاف</span><span style="display: flex; align-items: center; gap: 8px; color: #9AA1B2">2 من 3<svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#5B6274" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1 1 7l6 6"/></svg></span></a></div>
+<div style="padding: 2px 18px; border-radius: 24px; background: #14171F; display: flex; flex-direction: column"><a href="Ring.dc.html" style="min-height: 58px; display: flex; align-items: center; justify-content: space-between; color: #F4F5F7; font-size: 16px; border-bottom: 1px solid #272C38"><span style="font-weight: 500">جرّب المنبه</span><span style="display: flex; align-items: center; gap: 8px; color: #9AA1B2"><svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#5B6274" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1 1 7l6 6"/></svg></span></a><button onClick="{{ togglePrivacy }}" aria-expanded="{{ open }}" style="min-height: 58px; padding: 0; background: none; display: flex; align-items: center; justify-content: space-between; font-size: 16px; font-weight: 500">الخصوصية<span style="color: #9AA1B2; font-size: 14px">{{ hint }}</span></button><sc-if value="{{ privacy }}" hint-placeholder-val="{{ false }}"><div style="padding: 0 0 16px; font-size: 14px; line-height: 23px; color: #9AA1B2">موقعك وأكوادك تبقى على هاتفك. لا حساب، ولا إعلانات، ولا إحصائيات. الكاميرا تقرأ الباركود فقط ولا تحفظ صوراً.</div></sc-if></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-radius: 24px; background: #14171F"><div style="flex: 1; min-width: 0"><div style="font-size: 15px; line-height: 24px; font-weight: 600">واجهت مشكلة؟ تواصل مع المطوّر</div><div style="font-size: 13px; line-height: 20px; color: #9AA1B2">علي ملوح · <bdi dir="ltr">+970 599 226 552</bdi></div></div><a href="https://wa.me/970599226552" aria-label="مراسلة علي ملوح على واتساب" style="width: 48px; height: 48px; border-radius: 24px; background: #AAB6FF; display: flex; align-items: center; justify-content: center; flex: none"><div data-picture-slot="contain" style="width: 30px; height: 30px; border-radius: 15px; background: #98A5F2"></div></a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { privacy: false };
+renderVals() {
+const p = this.state.privacy;
+return { privacy: p, open: String(p), hint: p ? 'إخفاء' : 'عرض', togglePrivacy: () => this.setState({ privacy: !p }) };
+}
+}
+</script>
+</body>
+</html>

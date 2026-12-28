@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>كود الإيقاف</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,input{font:inherit;color:inherit;border:0;cursor:pointer}
+a{color:#AAB6FF;text-decoration:none}a:hover{color:#C9D1FF}
+</style>
+</helmet>
+<div dir="rtl" style="position: relative; overflow: hidden; width: 390px; height: 844px; box-sizing: border-box; padding: 62px 20px 30px; background: #0B0D12; color: #F4F5F7; font-family: Alexandria, system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px"><a href="Location.dc.html" aria-label="رجوع" style="width: 44px; height: 44px; border-radius: 22px; background: #14171F; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#F4F5F7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></a><div style="flex: 1"><div aria-label="الخطوة 2 من 3" role="img" style="display: flex; gap: 6px"><span style="flex: 1; height: 4px; border-radius: 2px; background: #AAB6FF"></span><span style="flex: 1; height: 4px; border-radius: 2px; background: #AAB6FF"></span><span style="flex: 1; height: 4px; border-radius: 2px; background: #272C38"></span></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><h1 style="margin: 0; font-size: 32px; line-height: 44px; font-weight: 700">اختر كود الإيقاف</h1><div style="font-size: 16px; line-height: 26px; color: #9AA1B2">امسح باركود شيء ثابت في الحمام أو المطبخ.</div></div>
+<div style="position: relative; flex: 1; min-height: 0; border-radius: 28px; background: #1C2029; overflow: hidden"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 150px; height: 70px; margin: -35px 0 0 -75px; display: flex; gap: 5px; opacity: 0.5; transform: rotate(-5deg)"><span style="width: 6px; background: #9AA1B2"></span><span style="width: 3px; background: #9AA1B2"></span><span style="width: 9px; background: #9AA1B2"></span><span style="width: 3px; background: #9AA1B2"></span><span style="width: 6px; background: #9AA1B2"></span><span style="width: 12px; background: #9AA1B2"></span><span style="width: 3px; background: #9AA1B2"></span><span style="width: 6px; background: #9AA1B2"></span><span style="width: 3px; background: #9AA1B2"></span><span style="width: 9px; background: #9AA1B2"></span><span style="width: 4px; background: #9AA1B2"></span><span style="width: 8px; background: #9AA1B2"></span><span style="width: 3px; background: #9AA1B2"></span><span style="width: 6px; background: #9AA1B2"></span></span><svg aria-hidden="true" width="220" height="130" viewBox="0 0 220 130" fill="none" stroke="#AAB6FF" stroke-width="4" stroke-linecap="round" style="position: absolute; left: 50%; top: 50%; margin: -65px 0 0 -110px"><path d="M2 34V16A14 14 0 0 1 16 2h18M186 2h18a14 14 0 0 1 14 14v18M218 96v18a14 14 0 0 1-14 14h-18M34 128H16A14 14 0 0 1 2 114V96"/></svg>
+<sc-if value="{{ fresh }}" hint-placeholder-val="{{ true }}"><button onClick="{{ capture }}" aria-label="مسح الباركود" style="position: absolute; inset: 0; width: 100%; background: none"></button></sc-if>
+<sc-if value="{{ got }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 50%; top: 50%; margin: -20px 0 0 -20px; width: 40px; height: 40px; border-radius: 20px; background: #AAB6FF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B0D12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></sc-if>
+</div>
+<sc-if value="{{ fresh }}" hint-placeholder-val="{{ true }}"><div style="font-size: 15px; line-height: 24px; text-align: center; color: #9AA1B2">وجّه الكاميرا على الباركود وسيُلتقط تلقائياً</div></sc-if>
+<sc-if value="{{ got }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 24px; background: #14171F"><div style="font-size: 17px; font-weight: 700">تم التقاط الكود. ما هذا الشيء؟</div><div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ chips }}" as="item" hint-placeholder-count="4"><button onClick="{{ item.pick }}" aria-pressed="{{ item.on }}" style="height: 44px; padding: 0 16px; border-radius: 22px; font-size: 15px; font-weight: 500; background: {{ item.bg }}; color: {{ item.fg }}">{{ item.t }}</button></sc-for></div><sc-if value="{{ other }}" hint-placeholder-val="{{ false }}"><label for="nm" style="position: absolute; width: 1px; height: 1px; overflow: hidden">اسم الشيء</label><input id="nm" value="{{ draft }}" onChange="{{ onDraft }}" placeholder="اكتب اسماً" maxlength="30" style="height: 52px; padding: 0 16px; border-radius: 16px; background: #272C38; color: #F4F5F7; font-size: 16px; cursor: text; outline-offset: 2px"></sc-if></div></sc-if>
+<sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}"><a href="Test.dc.html" style="height: 58px; border-radius: 29px; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; background: #AAB6FF; color: #0B0D12">حفظ ومتابعة</a></sc-if>
+<sc-if value="{{ notReady }}" hint-placeholder-val="{{ true }}"><div aria-disabled="true" style="height: 58px; border-radius: 29px; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; background: #272C38; color: #9AA1B2">حفظ ومتابعة</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { got: false, pick: 'معجون الأسنان', other: false, draft: '' };
+renderVals() {
+const s = this.state, set = (o) => this.setState(o);
+const names = ['معجون الأسنان', 'الشامبو', 'علبة القهوة'];
+const chips = names.map((t) => ({ t, on: String(!s.other && s.pick === t), bg: !s.other && s.pick === t ? '#AAB6FF' : '#272C38', fg: !s.other && s.pick === t ? '#0B0D12' : '#F4F5F7', pick: () => set({ pick: t, other: false }) }));
+chips.push({ t: 'اسم آخر', on: String(s.other), bg: s.other ? '#AAB6FF' : '#272C38', fg: s.other ? '#0B0D12' : '#F4F5F7', pick: () => set({ other: true }) });
+const ready = s.got && (!s.other || s.draft.trim().length > 0);
+return { fresh: !s.got, got: s.got, capture: () => set({ got: true }), chips, other: s.other, draft: s.draft, onDraft: (e) => set({ draft: e.target.value }), ready, notReady: !ready };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>أكواد الإيقاف</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button,input{font:inherit;color:inherit;border:0;cursor:pointer}
+a{color:#AAB6FF;text-decoration:none}a:hover{color:#C9D1FF}
+</style>
+</helmet>
+<div dir="rtl" style="position: relative; overflow: hidden; width: 390px; height: 844px; box-sizing: border-box; padding: 62px 20px 30px; background: #0B0D12; color: #F4F5F7; font-family: Alexandria, system-ui, sans-serif; display: flex; flex-direction: column; gap: 14px">
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: center; gap: 10px; height: 44px"><a href="Main.dc.html" aria-label="رجوع" style="width: 44px; height: 44px; border-radius: 22px; background: #14171F; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#F4F5F7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></a><h1 style="margin: 0; font-size: 20px; font-weight: 700">أكواد الإيقاف</h1></div>
+<div style="font-size: 15px; line-height: 24px; color: #9AA1B2">أي كود منها يوقف المنبه. سجّل واحداً للبيت وآخر للسفر.</div>
+<sc-for list="{{ codes }}" as="item" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 22px; background: #14171F"><span style="width: 48px; height: 48px; border-radius: 16px; background: #2A3052; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#AAB6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v14M7.5 5v14M11 5v14M14 5v14M17 5v14M20 5v14"/></svg></span><div style="flex: 1; min-width: 0"><div style="font-size: 17px; font-weight: 600">{{ item.name }}</div><div style="font-size: 13px; color: #9AA1B2">{{ item.sub }}</div></div><button onClick="{{ item.open }}" aria-label="{{ item.label }}" style="width: 44px; height: 44px; border-radius: 22px; background: #272C38; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#F4F5F7"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div></sc-for>
+<sc-if value="{{ canAdd }}" hint-placeholder-val="{{ true }}"><button onClick="{{ startAdd }}" style="height: 72px; border-radius: 22px; background: none; border: 1.5px dashed #5B6274; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 16px; font-weight: 600"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#AAB6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>{{ addLabel }}</button></sc-if>
+<sc-if value="{{ full }}" hint-placeholder-val="{{ false }}"><div style="font-size: 14px; text-align: center; color: #9AA1B2">وصلت الحد: 3 أكواد. احذف واحداً لتضيف غيره.</div></sc-if>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{ hasUndo }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 18px; border-radius: 20px; background: #F4F5F7; color: #0B0D12; font-size: 15px; font-weight: 500"><button onClick="{{ undo }}" style="height: 44px; padding: 0 16px; border-radius: 22px; background: #0B0D12; color: #F4F5F7; font-size: 14px; font-weight: 700">تراجع</button><span>{{ undoText }}</span></div></sc-if>
+<sc-if value="{{ hasNote }}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; align-items: center; gap: 10px; padding: 16px 18px; border-radius: 20px; background: #14171F; font-size: 15px; font-weight: 500"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#AAB6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{ note }}</div></sc-if>
+<sc-if value="{{ showTip }}" hint-placeholder-val="{{ true }}"><div style="padding: 16px 18px; border-radius: 20px; background: #2A3052; font-size: 14px; line-height: 23px">لا ترمِ العلبة قبل شراء مثلها: نفس المنتج يحمل نفس الباركود.</div></sc-if>
+</div></sc-if>
+<sc-if value="{{ isScan }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 10px; height: 44px"><button onClick="{{ cancel }}" aria-label="رجوع" style="width: 44px; height: 44px; border-radius: 22px; background: #14171F; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#F4F5F7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></button><h1 style="margin: 0; font-size: 20px; font-weight: 700">{{ scanTitle }}</h1></div>
+<div style="font-size: 15px; line-height: 24px; color: #9AA1B2">وجّه الكاميرا على باركود شيء ثابت، بعيد عن سريرك.</div>
+<div style="position: relative; flex: 1; min-height: 0; border-radius: 28px; background: #1C2029; overflow: hidden"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 150px; height: 70px; margin: -35px 0 0 -75px; display: flex; gap: 5px; opacity: 0.5; transform: rotate(-5deg)"><span style="width: 6px; background: #9AA1B2"></span><span style="width: 3px; background: #9AA1B2"></span><span style="width: 9px; background: #9AA1B2"></span><span style="width: 3px; background: #9AA1B2"></span><span style="width: 6px; background: #9AA1B2"></span><span style="width: 12px; background: #9AA1B2"></span><span style="width: 3px; background: #9AA1B2"></span><span style="width: 6px; background: #9AA1B2"></span><span style="width: 3px; background: #9AA1B2"></span><span style="width: 9px; background: #9AA1B2"></span><span style="width: 4px; background: #9AA1B2"></span><span style="width: 8px; background: #9AA1B2"></span><span style="width: 3px; background: #9AA1B2"></span><span style="width: 6px; background: #9AA1B2"></span></span><svg aria-hidden="true" width="270" height="160" viewBox="0 0 220 130" fill="none" stroke="#AAB6FF" stroke-width="4" stroke-linecap="round" style="position: absolute; left: 50%; top: 50%; margin: -80px 0 0 -135px"><path d="M2 34V16A14 14 0 0 1 16 2h18M186 2h18a14 14 0 0 1 14 14v18M218 96v18a14 14 0 0 1-14 14h-18M34 128H16A14 14 0 0 1 2 114V96"/></svg><button onClick="{{ capture }}" aria-label="مسح الباركود" style="position: absolute; inset: 0; width: 100%; background: none"></button></div>
+<button onClick="{{ cancel }}" style="height: 58px; border-radius: 29px; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; background: none; border: 1.5px solid #272C38">إلغاء</button></sc-if>
+<sc-if value="{{ isName }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 10px; height: 44px"><button onClick="{{ cancel }}" aria-label="رجوع" style="width: 44px; height: 44px; border-radius: 22px; background: #14171F; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="#F4F5F7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></button><h1 style="margin: 0; font-size: 20px; font-weight: 700">{{ nameTitle }}</h1></div>
+<div style="font-size: 15px; line-height: 24px; color: #9AA1B2">اختر اسماً تتذكره وأنت نعسان.</div>
+<label for="cn" style="position: absolute; width: 1px; height: 1px; overflow: hidden">اسم الشيء</label><input id="cn" value="{{ draft }}" onChange="{{ onDraft }}" placeholder="مثلاً: علبة الشاي" maxlength="30" style="height: 52px; padding: 0 16px; border-radius: 16px; background: #272C38; color: #F4F5F7; font-size: 16px; cursor: text; outline-offset: 2px; background: #14171F; height: 58px; font-size: 18px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ ideas }}" as="item" hint-placeholder-count="4"><button onClick="{{ item.pick }}" aria-pressed="{{ item.on }}" style="height: 44px; padding: 0 16px; border-radius: 22px; font-size: 15px; font-weight: 500; background: {{ item.bg }}; color: {{ item.fg }}">{{ item.t }}</button></sc-for></div>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px"><button onClick="{{ save }}" aria-disabled="{{ saveOff }}" style="height: 58px; border-radius: 29px; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; background: {{ saveBg }}; color: {{ saveFg }}">حفظ</button><button onClick="{{ cancel }}" style="height: 58px; border-radius: 29px; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; background: none; border: 1.5px solid #272C38">إلغاء</button></div></sc-if>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}"><button onClick="{{ closeMenu }}" aria-label="إغلاق القائمة" style="position: absolute; inset: 0; width: 100%; background: rgba(0,0,0,0.6)"></button>
+<div role="dialog" aria-label="خيارات الكود" style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 34px; border-radius: 28px 28px 0 0; background: #14171F; display: flex; flex-direction: column">
+<span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: #5B6274"></span>
+<div style="padding: 16px 4px 8px; font-size: 20px; font-weight: 700">{{ menuName }}</div>
+<button onClick="{{ rename }}" style="width: 100%; height: 56px; padding: 0 4px; background: none; display: flex; align-items: center; gap: 14px; font-size: 17px; font-weight: 500; text-align: start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#AAB6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>إعادة التسمية</button>
+<button onClick="{{ rescan }}" style="width: 100%; height: 56px; padding: 0 4px; background: none; display: flex; align-items: center; gap: 14px; font-size: 17px; font-weight: 500; text-align: start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#AAB6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v14M7.5 5v14M11 5v14M14 5v14M17 5v14M20 5v14"/></svg>إعادة مسح الباركود</button>
+<sc-if value="{{ canDel }}" hint-placeholder-val="{{ true }}"><button onClick="{{ del }}" style="width: 100%; height: 56px; padding: 0 4px; background: none; display: flex; align-items: center; gap: 14px; font-size: 17px; font-weight: 500; text-align: start; color: #FFB4A8"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB4A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>حذف الكود</button></sc-if>
+<sc-if value="{{ lastOne }}" hint-placeholder-val="{{ false }}"><div style="min-height: 56px; padding: 8px 4px; font-size: 14px; line-height: 22px; color: #9AA1B2">لا يمكن حذف الكود الوحيد. أضف كوداً آخر أولاً.</div></sc-if>
+<button onClick="{{ closeMenu }}" style="height: 58px; border-radius: 29px; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 8px; background: #272C38">إلغاء</button>
+</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { codes: [{ id: 1, name: 'معجون الأسنان', sub: 'الحمام · أُضيف اليوم' }, { id: 2, name: 'شامبو السفر', sub: 'أُضيف 21 ديسمبر' }], view: 'list', menu: null, draft: '', edit: null, undo: null, note: '' };
+renderVals() {
+const s = this.state, set = (o) => this.setState(o);
+const cur = s.codes.find((c) => c.id === s.menu);
+const editing = s.codes.find((c) => c.id === s.edit);
+const name = s.draft.trim();
+return {
+isList: s.view === 'list', isScan: s.view === 'scan', isName: s.view === 'name',
+codes: s.codes.map((c) => ({ name: c.name, sub: c.sub, label: 'خيارات ' + c.name, open: () => set({ menu: c.id, undo: null, note: '' }) })),
+canAdd: s.codes.length < 3, full: s.codes.length >= 3, addLabel: ['أضف كوداً', 'أضف كوداً ثانياً', 'أضف كوداً ثالثاً'][s.codes.length] || '',
+startAdd: () => set({ view: 'scan', edit: null, draft: '', undo: null, note: '' }),
+menuOpen: !!cur && s.view === 'list', menuName: cur ? cur.name : '', closeMenu: () => set({ menu: null }),
+rename: () => set({ view: 'name', edit: cur.id, draft: cur.name, menu: null }),
+rescan: () => set({ view: 'scan', edit: cur.id, menu: null }),
+canDel: s.codes.length > 1, lastOne: s.codes.length <= 1,
+del: () => set({ codes: s.codes.filter((c) => c.id !== cur.id), undo: { code: cur, at: s.codes.indexOf(cur) }, menu: null, note: '' }),
+hasUndo: !!s.undo, undoText: s.undo ? 'حُذف «' + s.undo.code.name + '»' : '',
+undo: () => { const a = s.codes.slice(); a.splice(s.undo.at, 0, s.undo.code); set({ codes: a, undo: null }); },
+hasNote: !!s.note && !s.undo, note: s.note, showTip: !s.undo && !s.note,
+cancel: () => set({ view: 'list', edit: null, draft: '' }),
+capture: () => (editing ? set({ view: 'list', edit: null, note: 'تم تحديث باركود «' + editing.name + '»' }) : set({ view: 'name', draft: '' })),
+scanTitle: editing ? 'إعادة مسح الباركود' : 'مسح كود جديد', nameTitle: editing ? 'إعادة التسمية' : 'ما هذا الشيء؟',
+draft: s.draft, onDraft: (e) => set({ draft: e.target.value }),
+ideas: ['الشامبو', 'علبة القهوة', 'فرشاة الأسنان', 'علبة الحليب'].map((t) => ({ t, on: String(s.draft === t), bg: s.draft === t ? '#AAB6FF' : '#272C38', fg: s.draft === t ? '#0B0D12' : '#F4F5F7', pick: () => set({ draft: t }) })),
+saveOff: String(!name), saveBg: name ? '#AAB6FF' : '#272C38', saveFg: name ? '#0B0D12' : '#9AA1B2',
+save: () => { if (!name) return; if (editing) set({ codes: s.codes.map((c) => (c.id === editing.id ? { id: c.id, name, sub: c.sub } : c)), view: 'list', edit: null, draft: '', note: 'تم تغيير الاسم إلى «' + name + '»' }); else set({ codes: s.codes.concat({ id: Date.now(), name, sub: 'أُضيف الآن' }), view: 'list', draft: '', note: 'أُضيف «' + name + '»' }); }
+};
+}
+}
+</script>
+</body>
+</html>
